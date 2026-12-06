@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文**
 
-# 雷景喻 · Jingyu Lei
+# Jingyu Lei
 
 **南京大学 管理科学与工程 硕士在读 · 大模型 Agent × 运筹优化**
 
