@@ -2,7 +2,7 @@
 
 **English** · [中文](README.zh-CN.md)
 
-# Jingyu Lei · 雷景喻
+# Jingyu Lei
 
 **M.S. student @ Nanjing University · LLM Agents × Operations Research**
 
