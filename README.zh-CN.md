@@ -66,7 +66,7 @@ flowchart TB
 
 | | 我做了什么 | 与 AI 的关系 | 链接 |
 | --- | --- | --- | --- |
-| 🏆 **OntoCare**<br><sub>Anker 黑客松冠军 · 2026.11</sub> | 团队项目，负责跨境售后客服 Agent 的 Agentic 检索链路与“评测-归因-优化”闭环。离线评测：检索命中率 62% → 89%，越界拦截率 21% → 72%。 | 大模型改写多语种客诉、精排证据；服务与决策两套本体限定它能说什么、做什么；闭环自动改写 Prompt、检索参数与守卫规则。 | [演示](https://web-production-195cd.up.railway.app/) · [源码](https://github.com/dddiu030jy/anker-OntoCare) |
+| 🏆 **OntoCare**<br><sub>Anker 黑客松冠军 · 2026.11</sub> | 团队项目，负责跨境售后客服 Agent 的 Agentic 检索链路与“评测-归因-优化”闭环。离线评测：检索命中率 62% → 89%，越界拦截率 21% → 72%。 | 大模型改写多语种客诉、精排证据；服务与决策两套本体限定它能说什么、做什么；闭环自动改写 Prompt、检索参数与守卫规则。 | [项目介绍](https://dddiu030jy.github.io/anker-OntoCare/) · [源码](https://github.com/dddiu030jy/anker-OntoCare) |
 | 📚 **LitReview Agent**<br><sub>个人项目</sub> | 输入研究主题，输出有来源、可复核的文献综述初稿：多源检索、筛选、证据抽取、BibTeX 与审计记录。 | 大模型筛选论文、抽取证据并撰写带引用的初稿；每一步都留有记录，便于人工核对。 | [源码](https://github.com/dddiu030jy/literature-review-agent) |
 | 💬 **字间 BetweenLines**<br><sub>个人项目 · 2026.11</sub> | 把导出的聊天记录变成 11 张统计图和一份论文格式的报告，全程在本机浏览器里处理，21 万条消息约 6 秒跑完。 | 借助 AI 编程 Agent（Claude Code）从零完成；文本部分用到分词、两人专属词的对数几率比对比、逐月用词相似度等 NLP 方法；下一阶段计划接入端侧大模型做对话复盘。 | 私有仓库，正在开发中 |
 
