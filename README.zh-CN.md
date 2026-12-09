@@ -31,23 +31,29 @@
 我关注的是**智能决策（Decision Intelligence）**：先预测会发生什么，再在真实约束下选出行动，最后让 Agent 把这条链路跑起来并自我校验。三层是协作关系：Agent 调用预测模型和求解器，而不是取代它们。同一套结构也能迁移到定价、库存、流量分配与资源调度等问题。
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 30, "wrappingWidth": 420}}}%%
-flowchart LR
-    subgraph STACK [" "]
-        direction TB
-        P["<b>① 预测</b><br/>机器学习 / 深度学习 · 用户行为 · 需求 · 风险 · 成本"]:::p
-        O["<b>② 决策</b><br/>运筹优化 · 整数规划 · 不确定优化<br/>在预算、容量与风险约束下选择行动"]:::o
-        A["<b>③ 编排</b><br/>Agent Harness + 自动化研究<br/>调用工具 · 分析结果 · 设计实验 · 受控执行"]:::a
-        P --> O --> A
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 36, "wrappingWidth": 400}}}%%
+flowchart TB
+    subgraph LOOP [" "]
+        direction LR
+        IN(["<b>复杂业务问题</b><br/>数据 · 目标 · 约束"]):::io
+        subgraph H ["<b>③ 编排 · Agent Harness</b>　调用工具 · 分析 · 实验 · 受控执行"]
+            direction LR
+            P["<b>① 预测</b><br/>机器学习 · 深度学习"]:::p
+            D["<b>② 决策</b><br/>运筹优化 · 不确定优化"]:::o
+            P --> D
+        end
+        OUT(["<b>可执行方案</b><br/>+ 可核对证据"]):::io
+        IN --> H --> OUT
     end
-    T["<b>④ 训练</b><br/>微调<br/>自进化<br/>强化学习"]:::t
-    STACK <-. "失败案例进<br/>更好的模型出" .-> T
+    T["<b>④ 训练</b><br/>微调 · 自进化 · 强化学习"]:::t
+    LOOP <-. "轨迹 · 偏好 · 奖励信号进<br/>更好的模型出" .-> T
 
+    classDef io fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,color:#0F172A
     classDef p fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
     classDef o fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
-    classDef a fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
     classDef t fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,color:#4C1D95
-    style STACK fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
+    style H fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    style LOOP fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
 ```
 
 **能力 → 项目**
