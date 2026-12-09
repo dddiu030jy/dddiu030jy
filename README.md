@@ -28,7 +28,7 @@ into a model, a decision, and evidence that someone can check.
 
 > **Can an LLM agent make a business decision you can trust?**
 
-My focus is **decision intelligence with agents**. Problems like pricing, inventory, traffic allocation and resource scheduling come with many goals, many constraints and conditions that keep changing. I build agents that understand such a problem, choose and combine the right methods (a predict-then-optimize pipeline, an integrated or end-to-end model, or a solver on its own), then run experiments, check the results and act within guardrails. The agent makes better use of models and solvers instead of replacing them. The goal is decisions that are faster, better and traceable step by step.
+My focus is **decision intelligence with agents**: agents that make decisions in business settings such as pricing, inventory, traffic allocation and resource scheduling, where goals and constraints are many and conditions keep changing, and that check their own work and act within guardrails. These decisions have long relied on expert judgment and repeated manual modeling; agents can make them faster, better and traceable step by step.
 
 ```mermaid
 %%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 36, "wrappingWidth": 400}}}%%
