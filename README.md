@@ -61,8 +61,8 @@ flowchart LR
 
 ### Education · 教育
 
-- `2025 – now` **Nanjing University** · M.S. Management Science & Engineering
-- `2021 – 2025` **Minzu University of China** · B.S. Applied Statistics · GPA 4.57/5.0, rank 1/103 · National Scholarship ×2
+- `2025 – now` **Nanjing University** · M.S.
+- `2021 – 2025` **Minzu University of China** · B.S. · GPA 4.57/5.0, rank 1/103 · National Scholarship ×2
 
 ### Projects & practice · 项目与实践
 
