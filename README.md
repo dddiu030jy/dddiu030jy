@@ -31,23 +31,29 @@ into a model, a decision, and evidence that someone can check.
 My focus is **decision intelligence**: predict what will happen, choose an action under real constraints, and let an agent run that loop and check its own work. The layers cooperate: the agent calls the predictor and the solver instead of replacing them. The same structure carries over to pricing, inventory, traffic allocation and resource scheduling.
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 30, "wrappingWidth": 420}}}%%
-flowchart LR
-    subgraph STACK [" "]
-        direction TB
-        P["<b>① Predict</b><br/>ML / DL · behavior · demand · risk · cost"]:::p
-        O["<b>② Decide</b><br/>OR · integer & uncertain optimization<br/>act under budget, capacity and risk limits"]:::o
-        A["<b>③ Orchestrate</b><br/>Agent harness + automated research<br/>call tools · analyze · test · act within guardrails"]:::a
-        P --> O --> A
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 36, "wrappingWidth": 400}}}%%
+flowchart TB
+    subgraph LOOP [" "]
+        direction LR
+        IN(["<b>Complex business problem</b><br/>data · goals · constraints"]):::io
+        subgraph H ["<b>③ Orchestrate · Agent harness</b>　call tools · analyze · test · act within guardrails"]
+            direction LR
+            P["<b>① Predict</b><br/>machine learning · deep learning"]:::p
+            D["<b>② Decide</b><br/>OR · uncertain optimization"]:::o
+            P --> D
+        end
+        OUT(["<b>Actionable plan</b><br/>+ checkable evidence"]):::io
+        IN --> H --> OUT
     end
-    T["<b>④ Train</b><br/>fine-tuning<br/>self-improvement<br/>RL"]:::t
-    STACK <-. "failures in<br/>better models out" .-> T
+    T["<b>④ Train</b><br/>fine-tuning · self-improvement · RL"]:::t
+    LOOP <-. "traces, preferences,<br/>rewards in<br/>better models out" .-> T
 
+    classDef io fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,color:#0F172A
     classDef p fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
     classDef o fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
-    classDef a fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
     classDef t fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,color:#4C1D95
-    style STACK fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
+    style H fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    style LOOP fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
 ```
 
 **Where each layer shows up · 能力 → 项目**
