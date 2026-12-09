@@ -56,14 +56,10 @@ flowchart TB
     style LOOP fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
 ```
 
-**Where each layer shows up · 能力 → 项目**
-
-| Layer | What I can do | Where it shows |
-| --- | --- | --- |
-| **① Predict** | Feature engineering, sample construction and offline training of predictive models (DeepFM, classical ML) | **Ant × NJU**: an ML model reads each problem's features and picks the solving method most likely to work |
-| **② Decide** | Turn a problem described in words into an optimization model; integer programming; uncertain optimization (SAA / RO / DRO) | **Ant × NJU**: a multi-agent workflow that formulates uncertain-optimization problems, and a benchmark built from real logistics and finance cases |
-| **③ Orchestrate** | Agent harness: tool calling, ontology-bounded actions, guardrails, trace-based evaluation, LLM-as-Judge; automated research workflows | **OntoCare**: two ontologies bound what the agent may retrieve, say and do (hit rate 62% → 89%) · **LitReview Agent**: search → screen → extract evidence → cited draft, every step logged |
-| **④ Train** | LoRA / QLoRA fine-tuning with DeepSpeed ZeRO-3; harness-level self-improvement; RL for agent decisions as the next step | **OntoCare**: an evaluate → attribute → optimize loop rewrites prompts, retrieval settings and guardrails (out-of-scope interception 21% → 72%) |
+1. **Predict · 预测** — Predictive models for behavior, demand, risk and cost: feature engineering, sample construction, offline training.
+2. **Decide · 决策** — Turn business problems into optimization models and solve them under budget, capacity and risk limits: integer programming, uncertain optimization (SAA / RO / DRO).
+3. **Orchestrate · 编排** — Agent harnesses that call predictors and solvers, check their own output and act within bounds: tool calling, ontology-bounded actions, guardrails, LLM-as-Judge, automated research workflows.
+4. **Train · 训练** — Improve models and agents from traces, preferences and rewards: LoRA / QLoRA fine-tuning with DeepSpeed ZeRO-3, harness-level self-improvement, and RL for agent decisions as the next step.
 
 ### Education · 教育
 
