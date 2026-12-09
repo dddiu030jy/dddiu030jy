@@ -28,34 +28,36 @@
 
 > **大模型 Agent 做出的业务决策，能不能让人信得过？**
 
-真实的决策都从语言开始——一张客诉工单、一个营销目标、一份排产需求——最后落到一个有代价的动作上。我的工作沿着这条路径从头做到尾，再把出错的地方反馈回模型。
+我关注的是**智能决策（Decision Intelligence）**：先预测会发生什么，再在真实约束下选出行动，最后让 Agent 把这条链路跑起来并自我校验。三层是协作关系：Agent 调用预测模型和求解器，而不是取代它们。同一套结构也能迁移到定价、库存、流量分配与资源调度等问题。
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 36, "wrappingWidth": 400}}}%%
-flowchart TB
-    subgraph LOOP [" "]
-        direction LR
-        IN(["语言描述的<br/>业务问题"]):::io
-        F["<b>① 建模</b><br/>语言 → 可求解模型"]:::f
-        D["<b>② 决策</b><br/>预测模型 · 求解器"]:::d
-        V["<b>② 校验</b><br/>守卫规则 · 评审"]:::v
-        OUT(["决策<br/>+ 证据"]):::io
-        IN --> F --> D --> V --> OUT
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 30, "wrappingWidth": 420}}}%%
+flowchart LR
+    subgraph STACK [" "]
+        direction TB
+        P["<b>① 预测</b><br/>机器学习 / 深度学习 · 用户行为 · 需求 · 风险 · 成本"]:::p
+        O["<b>② 决策</b><br/>运筹优化 · 整数规划 · 不确定优化<br/>在预算、容量与风险约束下选择行动"]:::o
+        A["<b>③ 编排</b><br/>Agent Harness + 自动化研究<br/>调用工具 · 分析结果 · 设计实验 · 受控执行"]:::a
+        P --> O --> A
     end
-    T["<b>③ 训练</b><br/>微调 · 自进化 · 强化学习"]:::t
-    LOOP <-. "失败案例进 · 更好的模型出" .-> T
+    T["<b>④ 训练</b><br/>微调<br/>自进化<br/>强化学习"]:::t
+    STACK <-. "失败案例进<br/>更好的模型出" .-> T
 
-    classDef io fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,color:#0F172A
-    classDef f fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
-    classDef d fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
-    classDef v fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef p fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
+    classDef o fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
+    classDef a fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
     classDef t fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,color:#4C1D95
-    style LOOP fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
+    style STACK fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
 ```
 
-1. **建模** — 把自然语言问题转成可求解的模型：面向运筹建模的 Multi-Agent 工作流，不确定优化（SAA / RO / DRO）基准，以及为每个问题选择合适的解法。
-2. **决策与校验** — 让 Agent 调用预测模型与求解器，并在结果到达用户之前先自我校验：经 Tool Calling 调度推荐模型与整数规划，用本体限定可执行动作，配合守卫规则与 LLM-as-Judge。
-3. **模型训练** — 用数据和反馈让模型与 Agent 变得更好：基于 DeepSpeed ZeRO-3 对大模型做 LoRA / QLoRA 微调，搭建 harness 层自进化闭环，下一步探索面向 Agent 决策的强化学习。
+**能力 → 项目**
+
+| 层 | 我能做什么 | 在哪里体现 |
+| --- | --- | --- |
+| **① 预测** | 特征体系、样本构造与预测模型离线训练（DeepFM 及经典机器学习） | **蚂蚁 × 南大**：由机器学习模型读取问题特征，为每个问题选出最合适的解法 |
+| **② 决策** | 把语言描述的问题建成优化模型；整数规划；不确定优化（SAA / RO / DRO） | **蚂蚁 × 南大**：用 Multi-Agent 工作流对不确定优化问题自动建模，并基于物流、金融等真实场景构建基准 |
+| **③ 编排** | Agent Harness：Tool Calling、本体限定动作、守卫规则、Trace 评测、LLM-as-Judge；自动化研究工作流 | **OntoCare**：服务与决策两套本体限定 Agent 能检索、能说、能做什么（检索命中率 62% → 89%）· **LitReview Agent**：检索 → 筛选 → 抽取证据 → 带引用的初稿，每一步留痕 |
+| **④ 训练** | 基于 DeepSpeed ZeRO-3 的 LoRA / QLoRA 微调；harness 层自进化；下一步探索面向 Agent 决策的强化学习 | **OntoCare**：“评测-归因-优化”闭环自动改写 Prompt、检索参数与守卫规则（越界拦截率 21% → 72%） |
 
 ### 教育
 
