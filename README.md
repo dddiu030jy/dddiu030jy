@@ -28,34 +28,36 @@ into a model, a decision, and evidence that someone can check.
 
 > **Can an LLM agent make a business decision you can trust?**
 
-Real decisions start as language — a support ticket, a marketing goal, a planning request — and end as an action with a cost. My work follows that path end to end, and feeds what goes wrong back into the model.
+My focus is **decision intelligence**: predict what will happen, choose an action under real constraints, and let an agent run that loop and check its own work. The layers cooperate: the agent calls the predictor and the solver instead of replacing them. The same structure carries over to pricing, inventory, traffic allocation and resource scheduling.
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 36, "wrappingWidth": 400}}}%%
-flowchart TB
-    subgraph LOOP [" "]
-        direction LR
-        IN(["Problem<br/>in language"]):::io
-        F["<b>① Formulate</b><br/>text → solvable model"]:::f
-        D["<b>② Decide</b><br/>predictors · solvers"]:::d
-        V["<b>② Verify</b><br/>guardrails · judge"]:::v
-        OUT(["Decision<br/>+ evidence"]):::io
-        IN --> F --> D --> V --> OUT
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 30, "wrappingWidth": 420}}}%%
+flowchart LR
+    subgraph STACK [" "]
+        direction TB
+        P["<b>① Predict</b><br/>ML / DL · behavior · demand · risk · cost"]:::p
+        O["<b>② Decide</b><br/>OR · integer & uncertain optimization<br/>act under budget, capacity and risk limits"]:::o
+        A["<b>③ Orchestrate</b><br/>Agent harness + automated research<br/>call tools · analyze · test · act within guardrails"]:::a
+        P --> O --> A
     end
-    T["<b>③ Train</b><br/>fine-tuning · self-improvement · RL"]:::t
-    LOOP <-. "failures in · better models out" .-> T
+    T["<b>④ Train</b><br/>fine-tuning<br/>self-improvement<br/>RL"]:::t
+    STACK <-. "failures in<br/>better models out" .-> T
 
-    classDef io fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,color:#0F172A
-    classDef f fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
-    classDef d fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
-    classDef v fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef p fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#1E3A8A
+    classDef o fill:#CCFBF1,stroke:#0D9488,stroke-width:1.5px,color:#134E4A
+    classDef a fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
     classDef t fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,color:#4C1D95
-    style LOOP fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
+    style STACK fill:#F8FAFC00,stroke:#CBD5E1,stroke-width:1px,stroke-dasharray:4 3
 ```
 
-1. **Formulate · 建模** — Turn natural-language problems into solvable models: multi-agent workflows for optimization modeling, benchmarks for uncertain optimization (SAA / RO / DRO), and choosing the right method for each problem.
-2. **Decide & verify · 决策与校验** — Let agents call predictive models and solvers, then check their own output before it reaches users: tool-calling over recommenders and integer programs, ontology-bounded actions, guardrails, LLM-as-Judge.
-3. **Train · 模型训练** — Make models and agents better from data and feedback: LoRA / QLoRA fine-tuning of large models with DeepSpeed ZeRO-3, harness-level self-improvement loops, and reinforcement learning for agent decisions as the next step.
+**Where each layer shows up · 能力 → 项目**
+
+| Layer | What I can do | Where it shows |
+| --- | --- | --- |
+| **① Predict** | Feature engineering, sample construction and offline training of predictive models (DeepFM, classical ML) | **Ant × NJU**: an ML model reads each problem's features and picks the solving method most likely to work |
+| **② Decide** | Turn a problem described in words into an optimization model; integer programming; uncertain optimization (SAA / RO / DRO) | **Ant × NJU**: a multi-agent workflow that formulates uncertain-optimization problems, and a benchmark built from real logistics and finance cases |
+| **③ Orchestrate** | Agent harness: tool calling, ontology-bounded actions, guardrails, trace-based evaluation, LLM-as-Judge; automated research workflows | **OntoCare**: two ontologies bound what the agent may retrieve, say and do (hit rate 62% → 89%) · **LitReview Agent**: search → screen → extract evidence → cited draft, every step logged |
+| **④ Train** | LoRA / QLoRA fine-tuning with DeepSpeed ZeRO-3; harness-level self-improvement; RL for agent decisions as the next step | **OntoCare**: an evaluate → attribute → optimize loop rewrites prompts, retrieval settings and guardrails (out-of-scope interception 21% → 72%) |
 
 ### Education · 教育
 
